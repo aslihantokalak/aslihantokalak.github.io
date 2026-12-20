@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Aslıhan Bardak Tokalak</title>
+<title>Aslıhan B. Tokalak</title>
 <meta name="claude:search" content="İki dilli (Türkçe ve İngilizce) kişisel portfolyo sayfası, bir iş takip panosu gibi tasarlanmış. Açık zemin üzerinde koyu bir pano: Yapılacak, Sürüyor ve Tamamlandı sütunlarında kayıt kartları; arama ve etiket filtresi var, bir karta tıklayınca açıklama, kabul kriterleri, ekler ve kanıt içeren ayrıntı paneli açılır. Veri, ürün ve kullanıcı deneyimi odaklı analist portfolyosu.">
 <meta name="description" content="Aslıhan Bardak Tokalak: Kıdemli İş Analisti ve Proje Yönetim Uzmanı. Veriden içgörüye, gereksinimden teste ve sürüme.">
-<meta property="og:title" content="Aslıhan Bardak Tokalak">
+<meta property="og:title" content="Aslıhan B. Tokalak">
 <meta property="og:description" content="Kıdemli İş Analisti ve Proje Yönetim Uzmanı. İşlerim bir pano üzerinde: veri, ürün, test ve sürüm.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%2316181b%27/%3E%3Ctext x=%2716%27 y=%2722%27 font-family=%27monospace%27 font-size=%2715%27 fill=%27%23ef6f48%27 text-anchor=%27middle%27%3EAT%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -28,20 +28,24 @@ html.tr .en,html.en .tr{display:none!important}
 
 <style>
 .top{display:flex;align-items:center;gap:20px;min-height:72px;flex-wrap:wrap}
-.top .me{font-weight:600;font-size:18px;text-decoration:none;margin-right:auto}
+.top .me{font-size:18px;line-height:1;text-decoration:none;margin-right:auto}
+.sig{font-family:var(--mono);font-weight:600;letter-spacing:-.025em}
 .lg{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
 .lg button{font:500 13px var(--mono);border:0;background:none;color:var(--soft);min-height:40px;min-width:44px;cursor:pointer}
 .lg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .intro{padding-block:clamp(28px,5vw,60px) clamp(22px,3vw,32px);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px 48px;align-items:end}
 @media (max-width:820px){.intro{grid-template-columns:1fr}}
-.intro h1{font-size:clamp(36px,5.4vw,58px);letter-spacing:-.03em}
+.intro h1{font-size:clamp(30px,5vw,64px);line-height:1.05;white-space:nowrap;font-weight:600}
+.fullname{font:500 12.5px var(--mono);color:var(--soft);margin:12px 0 0;letter-spacing:.02em}
 .role{font:500 15px var(--mono);color:var(--hil);margin:12px 0 4px}
-.seek{font-size:15px;color:var(--soft);margin:0}
+.seek{font-size:15.5px;color:#3d4046;margin:0}
+.seek b{font-weight:600;color:var(--ink)}
+.seeknote{font-size:13.5px;color:var(--soft);margin:6px 0 0;max-width:62ch}
 .intro p.l{font-size:clamp(17px,1.8vw,19px);color:#3d4046;margin:0}
 .intro p.l b{font-weight:600;color:var(--ink)}
 </style>
 <header class="w top">
- <a class="me" href="#">Aslıhan Bardak Tokalak</a>
+ <a class="me sig" href="#">Aslıhan B. Tokalak</a>
  <div class="lg" role="group" aria-label="Dil / Language">
   <button id="b-tr" type="button" aria-pressed="true">TR</button>
   <button id="b-en" type="button" aria-pressed="false">EN</button>
@@ -49,10 +53,13 @@ html.tr .en,html.en .tr{display:none!important}
 </header>
 <section class="w intro">
  <div>
-  <h1>Aslıhan Bardak Tokalak</h1>
+  <h1 class="sig">Aslıhan B. Tokalak</h1>
+  <p class="fullname">Aslıhan Bardak Tokalak</p>
   <p class="role"><span class="tr">Kıdemli İş Analisti ve Proje Yönetim Uzmanı</span><span class="en">Senior Business Analyst and Project Management Specialist</span></p>
-  <p class="seek tr">Aradığım roller: Ürün Sahibi, Kıdemli İş Analisti, Teknik Proje Yöneticisi, veri analisti</p>
-  <p class="seek en">Roles I am looking for: Product Owner, Senior Business Analyst, Technical Project Manager, data analyst</p>
+  <p class="seek tr">Üstlendiğim roller: <b>ürün sahipliği</b> · <b>iş analizi</b> · <b>proje yönetimi</b> · <b>veri analizi</b></p>
+  <p class="seeknote tr">Resmî unvanım Proje Yönetim Uzmanı-Analisti (Senior); bunlar kurumsal hayatta fiilen yürüttüğüm sorumluluklar. Ürün sahipliğinde iş listelerini ben yönettim, nihai öncelik onayı yöneticimdeydi.</p>
+  <p class="seek en">Roles I have carried: <b>product ownership</b> · <b>business analysis</b> · <b>project management</b> · <b>data analysis</b></p>
+  <p class="seeknote en">My official title was Project Management Specialist and Analyst (Senior); these are the responsibilities I carried in practice. In product ownership I managed the backlogs, while final priority approval sat with my manager.</p>
  </div>
  <div>
   <p class="l tr">Acıbadem Sağlık Grubu'nun 22 hastanelik ağında veriyi okudum, gereksinime çevirdim, test ettim ve sürüme hazırladım. İşlerim aşağıdaki panoda: <b>bir karta tıkla</b>, ayrıntısını, kanıtını ve sınırını gör.</p>
@@ -185,8 +192,9 @@ footer .w{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <footer>
  <div class="w">
   <span><a href="mailto:aslihantokalak@gmail.com">aslihantokalak@gmail.com</a> · <span class="tr">Adapazarı, Sakarya</span><span class="en">Adapazarı, Sakarya, Türkiye</span></span>
-  <span class="tr">Yapay zekâ desteğiyle hazırlandı; her bilgi tarafımdan doğrulandı.</span>
-  <span class="en">Built with AI assistance; every fact checked by me.</span>
+  <span>© 2026 Aslıhan Bardak Tokalak</span>
+  <span class="tr">Burada yer alan bilgiler günceldir · Aralık 2026</span>
+  <span class="en">The information here is up to date · December 2026</span>
  </div>
 </footer>
 
