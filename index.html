@@ -4,504 +4,385 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aslıhan Bardak Tokalak</title>
-<meta name="claude:search" content="İki dilli (Türkçe ve İngilizce) kişisel web özgeçmiş sayfası, koyu renkli bir veri analizi defteri (Jupyter benzeri notebook) gibi tasarlanmış. Her bölüm bir kod hücresi ve onun çıktısı: kariyer zaman çizelgesi grafiği, kapsam rakamları, bir vaka kartı, deneyim, yetkinlikler, eğitim, sertifikalar ve şu anki çalışmalar. Portfolyo ve CV sitesi.">
-<meta name="description" content="Aslıhan Bardak Tokalak: Kıdemli İş Analisti ve Proje Yönetim Uzmanı. Sağlık sektöründe gereksinim analizi, iş listesi yönetimi, kabul testleri ve veri analizi.">
+<meta name="claude:search" content="İki dilli (Türkçe ve İngilizce) kişisel portfolyo sayfası, bir iş takip panosu gibi tasarlanmış. Açık zemin üzerinde koyu bir pano: Yapılacak, Sürüyor ve Tamamlandı sütunlarında kayıt kartları; arama ve etiket filtresi var, bir karta tıklayınca açıklama, kabul kriterleri, ekler ve kanıt içeren ayrıntı paneli açılır. Veri, ürün ve kullanıcı deneyimi odaklı analist portfolyosu.">
+<meta name="description" content="Aslıhan Bardak Tokalak: Kıdemli İş Analisti ve Proje Yönetim Uzmanı. Veriden içgörüye, gereksinimden teste ve sürüme.">
+<meta property="og:title" content="Aslıhan Bardak Tokalak">
+<meta property="og:description" content="Kıdemli İş Analisti ve Proje Yönetim Uzmanı. İşlerim bir pano üzerinde: veri, ürün, test ve sürüm.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%2316181b%27/%3E%3Ctext x=%2716%27 y=%2722%27 font-family=%27monospace%27 font-size=%2715%27 fill=%27%23ef6f48%27 text-anchor=%27middle%27%3EAT%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <style>
-:root{color-scheme:dark;--bg:#111418;--cell:#171b21;--out:#1c2129;--line:#2a313b;--ink:#e7eaf0;--soft:#9aa4b2;--dim:#6b7584;--kw:#8fb8ff;--str:#b9d89a;--num:#f2a97b;--fn:#d7b8ff;--acc:#ff7b5c;--mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace}
+:root{color-scheme:light;--bg:#f3f1ec;--ink:#17191c;--soft:#5d6168;--line:#dcd9d1;--card:#ffffff;--b0:#16181b;--b1:#1d2024;--b2:#25292e;--bl:#30343a;--tx:#e8e8e3;--td:#9a9fa7;--kw:#7cc4c8;--str:#e8c27a;--hi:#ef6f48;--hil:#b3441f;--ok:#86c99a;--t-veri:#5cc8cf;--t-urun:#f2b84b;--t-ux:#b28df2;--t-llm:#ff7a59;--t-saglik:#6fd08c;--t-arastirma:#7aa5f2;--mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;overflow-x:clip}
-h1,h2,h3{line-height:1.12;margin:0;font-weight:600}
-a{color:var(--kw)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Instrument Sans",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.12;font-weight:600;letter-spacing:-.015em}
+a{color:inherit}
+.w{max-width:1180px;margin-inline:auto;padding-inline:max(18px,3.5vw)}
 html.tr .en,html.en .tr{display:none!important}
-html{scroll-padding-top:70px}
+:focus-visible{outline:2px solid var(--hil);outline-offset:3px}
+.board :focus-visible,.drawer :focus-visible{outline-color:var(--hi)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-@media print{.noprint{display:none!important}body{background:#fff;color:#000}.cell,.out{background:#fff!important;border-color:#ccc!important}}
 </style>
 </head>
 <body>
 
 <style>
-.bar{position:sticky;top:0;z-index:5;background:#0c0f12;border-bottom:1px solid var(--line);padding:0 max(3vw,16px)}
-.bar .in{max-width:1180px;margin:auto;display:flex;align-items:center;gap:16px;min-height:56px;flex-wrap:wrap}
-.tab{font:500 14px var(--mono);color:var(--ink);background:var(--cell);border:1px solid var(--line);border-bottom:0;border-radius:8px 8px 0 0;padding:8px 14px;align-self:flex-end}
-.tab::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--acc);margin-right:9px;vertical-align:1px}
-.kern{font:13px var(--mono);color:var(--soft);margin-left:auto;display:flex;align-items:center;gap:8px}
-.kern i{width:10px;height:10px;border-radius:50%;border:2px solid #7fd19b;display:inline-block}
-.lang{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
-.lang button{font:600 13px var(--mono);background:none;color:var(--soft);border:0;padding:0 14px;min-height:44px;cursor:pointer}
-.lang button[aria-pressed=true]{background:var(--kw);color:#0c0f12}
-button:focus-visible,a:focus-visible,.seg:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-.toc{display:flex;gap:6px 18px;flex-wrap:wrap;font:13px var(--mono);padding:10px 0 12px;max-width:1180px;margin:auto}
-.toc a{color:var(--soft);text-decoration:none}
-.toc a:hover{color:var(--ink)}
-.toc b{color:var(--dim);font-weight:400}
+.top{display:flex;align-items:center;gap:20px;min-height:72px;flex-wrap:wrap}
+.top .me{font-weight:600;font-size:18px;text-decoration:none;margin-right:auto}
+.lg{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.lg button{font:500 13px var(--mono);border:0;background:none;color:var(--soft);min-height:40px;min-width:44px;cursor:pointer}
+.lg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.intro{padding-block:clamp(28px,5vw,60px) clamp(22px,3vw,32px);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px 48px;align-items:end}
+@media (max-width:820px){.intro{grid-template-columns:1fr}}
+.intro h1{font-size:clamp(36px,5.4vw,58px);letter-spacing:-.03em}
+.role{font:500 15px var(--mono);color:var(--hil);margin:12px 0 4px}
+.seek{font-size:15px;color:var(--soft);margin:0}
+.intro p.l{font-size:clamp(17px,1.8vw,19px);color:#3d4046;margin:0}
+.intro p.l b{font-weight:600;color:var(--ink)}
 </style>
-<header class="bar noprint">
- <div class="in">
-  <span class="tab">aslihan_tokalak.ipynb</span>
-  <span class="kern"><i></i><span class="tr">Python 3 · hazır</span><span class="en">Python 3 · idle</span></span>
-  <div class="lang" role="group" aria-label="Dil / Language">
-   <button id="b-tr" type="button" aria-pressed="true">TR</button>
-   <button id="b-en" type="button" aria-pressed="false">EN</button>
-  </div>
+<header class="w top">
+ <a class="me" href="#">Aslıhan Bardak Tokalak</a>
+ <div class="lg" role="group" aria-label="Dil / Language">
+  <button id="b-tr" type="button" aria-pressed="true">TR</button>
+  <button id="b-en" type="button" aria-pressed="false">EN</button>
  </div>
- <nav class="toc" aria-label="Hücreler">
-  <a href="#c-kariyer"><b>[2]</b> <span class="tr">kariyer</span><span class="en">career</span></a>
-  <a href="#c-vaka"><b>[3]</b> <span class="tr">vaka</span><span class="en">case</span></a>
-  <a href="#c-deneyim"><b>[4]</b> <span class="tr">deneyim</span><span class="en">experience</span></a>
-  <a href="#c-yetkinlik"><b>[5]</b> <span class="tr">yetkinlikler</span><span class="en">skills</span></a>
-  <a href="#c-egitim"><b>[6]</b> <span class="tr">eğitim</span><span class="en">education</span></a>
-  <a href="#c-simdi"><b>[8]</b> <span class="tr">şimdi</span><span class="en">now</span></a>
- </nav>
 </header>
-
-<style>
-main{max-width:1180px;margin:0 auto;padding:clamp(20px,4vw,44px) max(3vw,16px) 40px}
-.cell{display:grid;grid-template-columns:62px minmax(0,1fr);gap:0 10px;margin-bottom:clamp(22px,3vw,34px)}
-.pr{font:13px/1.9 var(--mono);color:var(--dim);text-align:right;padding-top:9px}
-.pr.o{color:var(--acc);padding-top:14px}
-.code{background:var(--cell);border:1px solid var(--line);border-radius:8px;padding:9px 14px;font:14px/1.75 var(--mono);overflow-x:auto;white-space:pre}
-.code .k{color:var(--kw)}.code .s{color:var(--str)}.code .n{color:var(--num)}.code .f{color:var(--fn)}.code .c{color:var(--dim)}
-.out{padding:16px 4px 0}
-@media (max-width:640px){.cell{grid-template-columns:1fr}.pr{text-align:left;padding:0 0 4px}.pr.o{padding:8px 0 0}.out{padding-inline:0}}
-</style>
-<main>
-
-<style>
-.md h1{font-size:clamp(36px,5.6vw,60px);font-weight:700;letter-spacing:-.015em}
-.md .role{font:500 clamp(16px,1.8vw,19px) var(--mono);color:var(--str);margin:12px 0 18px}
-.md .lead{font-size:17px;color:#cdd3dc;max-width:66ch;margin:0 0 22px}
-.hg{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(22px,4vw,48px);align-items:start}
-@media (max-width:880px){.hg{grid-template-columns:1fr}}
-.btns{display:flex;gap:10px;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:8px;font:600 14px var(--mono);text-decoration:none;background:var(--kw);color:#0c0f12}
-.btn.g{background:none;color:var(--ink);border:1px solid var(--line)}
-.btn.g:hover{border-color:var(--kw)}
-.contact{font:13px var(--mono);color:var(--soft);margin:14px 0 0}
-.df{width:100%;border-collapse:collapse;font:14px var(--mono)}
-.df caption{caption-side:top;text-align:left;color:var(--dim);font-size:13px;padding-bottom:8px}
-.df th{color:var(--dim);font-weight:400;text-align:left;padding:6px 10px;border-bottom:1px solid var(--line)}
-.df td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
-.df td.v{font:600 clamp(26px,3vw,34px)/1 "IBM Plex Sans",Arial,sans-serif;color:var(--num);white-space:nowrap}
-.df td.l{color:#cdd3dc;font-family:"IBM Plex Sans",Arial,sans-serif;font-size:15px;line-height:1.4}
-</style>
-<section class="cell" aria-label="Özet">
- <div class="pr">[1]:</div>
- <div class="md">
-  <div class="hg">
-   <div>
-    <h1>Aslıhan Bardak Tokalak</h1>
-    <p class="role"><span class="tr">Kıdemli İş Analisti ve Proje Yönetim Uzmanı</span><span class="en">Senior Business Analyst and Project Management Specialist</span></p>
-    <p class="lead tr">Acıbadem Sağlık Grubu'nun 22 hastanelik ağında dört buçuk yıl boyunca dijital dönüşüm ürünlerinin gereksinim analizini, iş listesi yönetimini ve kabul testlerini yürüttüm. Hasta şikâyeti verisinde yaptığım kök neden analizi, şikâyet oranının yaklaşık %15 düştüğü bir A/B testine dayanak oldu. Yoğun kurumsal analiz deneyimim yaklaşık altı buçuk yıl; 2019'dan bu yana serbest danışmanlık yapıyor, veri analizi ve yapay zekâ araçlarıyla çalışıyorum.</p>
-    <p class="lead en">I spent four and a half years at Acıbadem Healthcare Group, a 22-hospital network, running requirements analysis, backlog management and acceptance testing for digital transformation products. My root-cause analysis of patient complaint data laid the groundwork for an A/B test in which the complaint rate fell by about 15%. That adds up to about six and a half years of intensive corporate analysis; since 2019 I have worked as a freelance consultant, with data analysis and AI tools as part of my daily practice.</p>
-    <div class="btns noprint">
-     <a class="btn" href="cv/Aslihan_Tokalak_CV_TR.pdf"><span class="tr">CV indir (TR)</span><span class="en">Download CV (TR)</span></a>
-     <a class="btn" href="cv/Aslihan_Tokalak_CV_EN.pdf"><span class="tr">CV indir (EN)</span><span class="en">Download CV (EN)</span></a>
-     <a class="btn g" href="https://www.linkedin.com/in/aslihanbardak/">LinkedIn</a>
-     <a class="btn g" href="https://github.com/aslihantokalak">GitHub</a>
-     <a class="btn g" href="mailto:aslihantokalak@gmail.com"><span class="tr">E-posta</span><span class="en">Email</span></a>
-    </div>
-    <p class="contact">aslihantokalak@gmail.com · linkedin.com/in/aslihanbardak · <span class="tr">Adapazarı, Sakarya</span><span class="en">Adapazarı, Sakarya, Türkiye</span></p>
-   </div>
-   <table class="df" aria-label="Rakamlarla kapsam">
-    <caption><span class="tr">kapsam: pd.Series, 4 satır</span><span class="en">scope: pd.Series, 4 rows</span></caption>
-    <tr><td class="v">22</td><td class="l"><span class="tr">hastane: KPI raporlarının kapsadığı ağ</span><span class="en">hospitals covered by the KPI reports</span></td></tr>
-    <tr><td class="v">4</td><td class="l"><span class="tr">eşzamanlı yönetilen ürün iş listesi</span><span class="en">product backlogs managed in parallel</span></td></tr>
-    <tr><td class="v">200+</td><td class="l"><span class="tr">kullanıcı kabul testi senaryosu</span><span class="en">user acceptance test scenarios</span></td></tr>
-    <tr><td class="v"><span class="tr">60.000+</span><span class="en">60,000+</span></td><td class="l"><span class="tr">kayıt: tezdeki LLM sınıflandırma hattı</span><span class="en">records in the thesis LLM pipeline</span></td></tr>
-   </table>
-  </div>
+<section class="w intro">
+ <div>
+  <h1>Aslıhan Bardak Tokalak</h1>
+  <p class="role"><span class="tr">Kıdemli İş Analisti ve Proje Yönetim Uzmanı</span><span class="en">Senior Business Analyst and Project Management Specialist</span></p>
+  <p class="seek tr">Aradığım roller: Ürün Sahibi, Kıdemli İş Analisti, Teknik Proje Yöneticisi, veri analisti</p>
+  <p class="seek en">Roles I am looking for: Product Owner, Senior Business Analyst, Technical Project Manager, data analyst</p>
+ </div>
+ <div>
+  <p class="l tr">Acıbadem Sağlık Grubu'nun 22 hastanelik ağında veriyi okudum, gereksinime çevirdim, test ettim ve sürüme hazırladım. İşlerim aşağıdaki panoda: <b>bir karta tıkla</b>, ayrıntısını, kanıtını ve sınırını gör.</p>
+  <p class="l en">Across Acıbadem Healthcare Group's 22-hospital network I read the data, turned it into requirements, tested it and prepared it for release. My work is on the board below: <b>open a card</b> to see its detail, evidence and limits.</p>
  </div>
 </section>
 
 <style>
-.fig{background:var(--out);border:1px solid var(--line);border-radius:8px;padding:18px clamp(12px,2vw,22px) 14px}
-.fig .t{font:600 15px var(--mono);color:var(--ink);margin:0 0 4px}
-.fig .note{color:var(--soft);margin:0 0 18px;font-size:15px}
-.lane{display:grid;grid-template-columns:minmax(84px,150px) minmax(0,1fr);gap:12px;align-items:center;margin-bottom:12px}
-.lane>b{font:500 13px var(--mono);color:var(--soft)}
-.track{position:relative;height:40px;border-left:1px solid var(--line);background:repeating-linear-gradient(90deg,transparent 0 calc(18.18% - 1px),#232a33 calc(18.18% - 1px) 18.18%)}
-.seg{position:absolute;top:6px;bottom:6px;border-radius:4px;background:var(--kw);color:#0c0f12;font:600 12px/28px var(--mono);padding:0 6px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-.seg.edu{background:var(--str)}
-.seg.free{background:var(--num)}
-.seg.thin{padding:0}
-@media (max-width:600px){.seg.mid{font-size:0;padding:0}}
-.axis{display:grid;grid-template-columns:minmax(84px,150px) minmax(0,1fr);gap:12px}
-.ticks{position:relative;height:20px;font:12px var(--mono);color:var(--dim)}
-.ticks span{position:absolute;transform:translateX(-50%)}
-.leg{display:flex;gap:16px;flex-wrap:wrap;font:12px var(--mono);color:var(--soft);margin-top:12px}
-.leg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.board{background:var(--b0);color:var(--tx);border-radius:14px;box-shadow:0 24px 60px -30px rgba(0,0,0,.5);overflow:hidden;position:relative}
+.tool{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;padding:14px 16px;border-bottom:1px solid var(--bl)}
+.crumb{font:500 14px var(--mono);color:var(--td);margin-right:auto}
+.crumb b{color:var(--tx);font-weight:500}
+.search{font:15px "Instrument Sans",Arial,sans-serif;background:var(--b1);color:var(--tx);border:1px solid var(--bl);border-radius:8px;padding:0 12px;min-height:40px;width:min(260px,100%)}
+.search::placeholder{color:#7d828a}
+.tags{display:flex;gap:6px;flex-wrap:wrap;padding:10px 16px 0}
+.tagb{font:500 12.5px var(--mono);background:none;color:var(--td);border:1px solid var(--bl);border-radius:999px;padding:0 12px;min-height:32px;cursor:pointer}
+.tagb[aria-pressed=true]{background:var(--tx);color:var(--b0);border-color:var(--tx)}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:14px 16px 18px}
+@media (max-width:820px){.cols{grid-template-columns:1fr}}
+.col{background:var(--b1);border-radius:10px;padding:10px;min-height:120px}
+.col h2{font:600 12.5px var(--mono);color:var(--td);display:flex;justify-content:space-between;padding:4px 4px 10px}
+.col h2 i{font-style:normal;color:#6f747c}
+.cardb{display:block;width:100%;text-align:left;font:inherit;color:var(--tx);background:var(--b2);border:1px solid transparent;border-radius:8px;padding:12px 12px 10px;margin-bottom:8px;cursor:pointer;transition:border-color .15s,transform .15s}
+.cardb:hover{border-color:#4a4f57;transform:translateY(-1px)}
+.cardb[aria-expanded=true]{border-color:var(--hi)}
+.cardb .t{display:block;font-size:15.5px;font-weight:600;line-height:1.3;margin:6px 0 8px}
+.meta{display:flex;justify-content:space-between;align-items:center;gap:8px;font:12px var(--mono);color:var(--td)}
+.lab{display:inline-flex;gap:6px;flex-wrap:wrap}
+.lab span{border-radius:4px;padding:1px 7px;font:500 11.5px var(--mono);color:var(--c);background:color-mix(in srgb,var(--c) 16%,transparent);border:1px solid color-mix(in srgb,var(--c) 35%,transparent)}
+.cardb{border-left:4px solid var(--c)!important;background:linear-gradient(135deg,color-mix(in srgb,var(--c) 14%,var(--b2)) 0%,var(--b2) 55%)!important}
+.cardb:hover{box-shadow:0 0 0 1px color-mix(in srgb,var(--c) 60%,transparent),0 8px 20px -10px color-mix(in srgb,var(--c) 50%,transparent)}
+.cardb .kid{color:var(--c)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px;vertical-align:1px;background:var(--td)}
+.dot.doing{background:var(--hi)}.dot.done{background:var(--ok)}.dot.todo{background:#a7adb5}
+.col h2 span{display:inline-flex;align-items:center}
+.drawer{border-top:6px solid var(--c,var(--hi))}
+.drawer .kid{color:var(--c,var(--td))}
+.kid{font:500 12px var(--mono);color:var(--td)}
+.empty{font:13px var(--mono);color:#6f747c;padding:8px 4px}
+.hint{font:12.5px var(--mono);color:var(--td);padding:0 16px 14px;margin:0}
 </style>
-<section class="cell" id="c-kariyer" aria-label="Kariyer zaman çizelgesi">
- <div class="pr">[2]:</div>
- <div class="code"><span class="tr"><span class="c"># 2005'ten bugüne, üç kulvar</span>
-<span class="f">ciz_zaman_cizelgesi</span>(kariyer, kulvarlar=[<span class="s">"iş"</span>, <span class="s">"eğitim"</span>, <span class="s">"danışmanlık"</span>])</span><span class="en"><span class="c"># 2005 to today, three lanes</span>
-<span class="f">plot_timeline</span>(career, lanes=[<span class="s">"work"</span>, <span class="s">"education"</span>, <span class="s">"consulting"</span>])</span></div>
- <div class="pr o">Out[2]:</div>
- <div class="out">
-  <div class="fig">
-   <p class="t"><span class="tr">Yirmi yıl, üç kulvar</span><span class="en">Twenty years, three lanes</span></p>
-   <p class="note tr">2017 sonrasında kurumsal tam zamanlı rol yerine araştırma, eğitim ve serbest projelere ağırlık verdim.</p>
-   <p class="note en">After 2017 I put my weight on research, education and freelance projects rather than a full-time corporate role.</p>
-   <div id="lanes"></div>
-   <div class="axis"><span></span><div class="ticks" id="ticks"></div></div>
-   <div class="leg">
-    <span><i style="background:var(--kw)"></i><span class="tr">kurumsal iş</span><span class="en">corporate work</span></span>
-    <span><i style="background:var(--str)"></i><span class="tr">eğitim ve araştırma</span><span class="en">education and research</span></span>
-    <span><i style="background:var(--num)"></i><span class="tr">danışmanlık</span><span class="en">consulting</span></span>
-    <span class="tr">çubuğa gelince ya da dokununca ayrıntı görünür</span><span class="en">hover or tap a bar for details</span>
-   </div>
+<section class="w" aria-label="Pano">
+ <div class="board" id="board">
+  <div class="tool">
+   <span class="crumb"><span class="tr">pano</span><span class="en">board</span> / <b>aslihan-tokalak</b></span>
+   <label class="tr" for="q" style="position:absolute;left:-9999px">Kartlarda ara</label>
+   <input id="q" class="search" type="search" autocomplete="off" placeholder="Ara: SQL, test, LLM...">
   </div>
+  <div class="tags" id="tags" role="group" aria-label="Etiket filtresi"></div>
+  <div class="cols" id="cols"></div>
+  <p class="hint tr">Kartlar gerçek işlerim. "Örnek" etiketli ekler temsilidir.</p>
+  <p class="hint en">Cards are my real work. Attachments marked "example" are illustrative.</p>
  </div>
 </section>
 
 <style>
-.case{border:1px solid var(--line);border-left:3px solid var(--acc);border-radius:8px;background:var(--out);padding:20px clamp(14px,2.4vw,26px)}
-.case h2{font-size:clamp(22px,2.6vw,28px);margin-bottom:18px}
-.cg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:22px}
-.big{font:700 clamp(46px,6vw,66px)/1 "IBM Plex Sans",Arial,sans-serif;color:var(--acc)}
-.big small{display:block;font:13px var(--mono);color:var(--soft);margin-top:10px}
-.case h3{font:600 13px var(--mono);color:var(--kw);margin-bottom:6px}
-.case p{margin:0;color:#cdd3dc;font-size:15px}
-.case .lim{margin-top:20px;padding-top:14px;border-top:1px dashed var(--line);color:var(--soft);font-size:14px}
+.scrim{position:fixed;inset:0;background:rgba(10,11,13,.45);opacity:0;pointer-events:none;transition:opacity .2s;z-index:20}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;height:100%;width:min(640px,100%);background:var(--b0);color:var(--tx);z-index:21;transform:translateX(102%);visibility:hidden;transition:transform .25s ease,visibility 0s linear .25s;display:flex;flex-direction:column}
+.drawer.on{transform:none;visibility:visible;transition:transform .25s ease;box-shadow:-20px 0 50px -20px rgba(0,0,0,.6)}
+.dh{display:flex;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid var(--bl)}
+.dh .kid{margin-right:auto}
+.x{background:none;border:1px solid var(--bl);color:var(--tx);border-radius:8px;min-width:44px;min-height:40px;cursor:pointer;font:500 14px var(--mono)}
+.db{overflow-y:auto;padding:20px 22px 40px}
+.db h2{font-size:clamp(22px,2.6vw,28px);margin:2px 0 14px}
+.st{display:inline-block;font:600 12px var(--mono);border-radius:999px;padding:3px 10px;margin-bottom:10px}
+.st.todo{background:#2f343a;color:#cfd2d6}.st.doing{background:#3a2420;color:#f3a58c}.st.done{background:#1f3527;color:#a7d8b3}
+.fields{display:grid;grid-template-columns:110px minmax(0,1fr);gap:6px 14px;font-size:14.5px;margin:0 0 18px;padding:12px 14px;background:var(--b1);border-radius:8px}
+.fields dt{font:12.5px var(--mono);color:var(--td);padding-top:2px}
+.fields dd{margin:0}
+.db h3{font:600 12.5px var(--mono);color:var(--kw);margin:20px 0 8px}
+.db p{margin:0 0 8px;color:#d9d9d4;font-size:15.5px}
+.db ul{margin:0;padding-inline-start:18px;color:#d9d9d4;font-size:15.5px}
+.db li{margin-bottom:6px}
+.big{font-size:46px;font-weight:600;color:var(--hi);line-height:1;letter-spacing:-.02em;margin:4px 0 6px}
+.ac{list-style:none;padding:0!important}
+.ac label{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;padding:8px 0;border-top:1px solid var(--bl);cursor:pointer}
+.ac input{width:18px;height:18px;margin:3px 0 0;accent-color:var(--hi)}
+.att{font:13.5px/1.7 var(--mono);background:var(--b1);border:1px solid var(--bl);border-radius:8px;padding:12px 14px;white-space:pre-wrap;margin:0 0 6px;color:#dcdcd6}
+.att .k{color:var(--kw)}.att .s{color:var(--str)}
+.db .ex{font:12px var(--mono);color:var(--td);margin:0 0 6px}
+.real{margin-top:22px;padding:14px 16px;border-left:3px solid var(--ok);background:#1a2420;border-radius:0 8px 8px 0}
+.real b{font:600 12px var(--mono);color:var(--ok);display:block;margin-bottom:4px}
+.real p{margin:0;font-size:15px}
+.db .log{list-style:none;padding:0!important;font:13px var(--mono);color:var(--td)}
+.log li{padding:6px 0 6px 16px;border-left:1px solid var(--bl);position:relative}
+.log li::before{content:"";position:absolute;left:-4px;top:12px;width:7px;height:7px;border-radius:50%;background:var(--td)}
 </style>
-<section class="cell" id="c-vaka" aria-label="Vaka">
- <div class="pr">[3]:</div>
- <div class="code"><span class="tr"><span class="f">vaka</span>(<span class="s">"şikâyet_verisi"</span>, rolum=<span class="s">"kök neden analizi"</span>)</span><span class="en"><span class="f">case</span>(<span class="s">"complaint_data"</span>, my_role=<span class="s">"root-cause analysis"</span>)</span></div>
- <div class="pr o">Out[3]:</div>
- <div class="out">
-  <div class="case">
-   <h2><span class="tr">Şikâyet verisinden ölçülebilir iyileşmeye</span><span class="en">From complaint data to a measurable improvement</span></h2>
-   <div class="cg">
-    <div class="big">~%15<small class="tr">A/B testinde şikâyet oranındaki düşüş</small><small class="en">drop in the complaint rate in the A/B test</small></div>
-    <div><h3><span class="tr">problem</span><span class="en">problem</span></h3>
-     <p class="tr">Hasta şikâyeti ve çağrı merkezi kayıtları birikiyor, ama hangi sürecin şikâyet ürettiği görünmüyordu.</p>
-     <p class="en">Patient complaints and call-centre records were piling up, but it was not visible which process was generating them.</p></div>
-    <div><h3><span class="tr">rolüm</span><span class="en">my_role</span></h3>
-     <p class="tr">Şikâyet ve çağrı verisinde kök neden analizini ben yaptım. Bulgulara dayanarak ekip, şikâyet yönetimi sistemine bir teşekkür ve geri bildirim adımı ekleyip bunu A/B testiyle denedi.</p>
-     <p class="en">I carried out the root-cause analysis on the complaint and call data. Building on the findings, the team added a thank-you and feedback step to the complaint management system and trialled it through an A/B test.</p></div>
-    <div><h3><span class="tr">yöntem</span><span class="en">method</span></h3>
-     <p class="tr">Oracle SQL ile veri çekme, metin kategorizasyonu ve duygu analizi, çağrı metrikleri; sonuçları Oracle BI raporlarıyla yönetime sundum.</p>
-     <p class="en">Data extraction with Oracle SQL, text categorisation and sentiment analysis, call metrics; results presented to management through Oracle BI reports.</p></div>
-   </div>
-   <p class="lim tr"><b>Sınır:</b> Testi tasarlayan ve yürüten ekipti; benim katkım test öncesindeki analizdi. Kurum içi veri ve ekranlar bu sayfada yer almaz.</p>
-   <p class="lim en"><b>Limits:</b> the team designed and ran the test; my contribution was the analysis that came before it. No internal data or screens are shown on this page.</p>
-  </div>
- </div>
-</section>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="d-title" aria-hidden="true">
+ <div class="dh"><span class="kid" id="d-id"></span><button class="x" id="d-x" type="button"><span class="tr">Kapat</span><span class="en">Close</span> ✕</button></div>
+ <div class="db" id="d-body"></div>
+</aside>
 
 <style>
-.job{display:grid;grid-template-columns:minmax(120px,170px) minmax(0,1fr);gap:6px 22px;padding:18px 0;border-top:1px solid var(--line)}
-.job:first-child{border-top:0;padding-top:0}
-.when{font:13px var(--mono);color:var(--num);padding-top:4px}
-.job h3{font-size:19px}
-.org{font:500 14px var(--mono);color:var(--kw);margin:4px 0 8px}
-.scope{color:var(--soft);font-size:15px;margin:0 0 8px;font-style:italic}
-.job ul{margin:0;padding-inline-start:18px}
-.job li{margin-bottom:6px;max-width:76ch;color:#d6dbe3}
-.job li::marker{color:var(--dim)}
-@media (max-width:640px){.job{grid-template-columns:1fr}}
+.sec{padding-top:clamp(48px,7vw,84px)}
+.sh{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:12px}
+.sh h2{font-size:clamp(26px,3vw,34px)}
+.sh>span{font:13px var(--mono);color:var(--soft)}
+.short{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:22px}
+.short div{background:var(--card);padding:18px 20px}
+.short strong{display:block;font-size:28px;font-weight:600;letter-spacing:-.02em}
+.short span{color:var(--soft);font-size:15px}
+.short strong span{font-size:inherit;color:inherit}
+.note{color:var(--soft);font-size:15px;margin:16px 0 0;max-width:72ch}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 18px;border-radius:8px;font:500 15px var(--mono);text-decoration:none;background:var(--ink);color:var(--bg)}
+.btn.o{background:none;color:var(--ink);border:1px solid var(--ink)}
+footer{margin-top:clamp(48px,7vw,84px);border-top:1px solid var(--line);padding:22px 0 30px;font:13px var(--mono);color:var(--soft)}
+footer .w{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 </style>
-<section class="cell" id="c-deneyim" aria-label="Deneyim">
- <div class="pr">[4]:</div>
- <div class="code"><span class="tr">deneyim.<span class="f">sort_values</span>(<span class="s">"başlangıç"</span>, ascending=<span class="k">False</span>)</span><span class="en">experience.<span class="f">sort_values</span>(<span class="s">"start"</span>, ascending=<span class="k">False</span>)</span></div>
- <div class="pr o">Out[4]:</div>
- <div class="out">
-
-  <article class="job">
-   <div class="when"><span class="tr">2019 - günümüz</span><span class="en">2019 - present</span></div>
-   <div>
-    <h3><span class="tr">Freelance İş ve Proje Danışmanı</span><span class="en">Freelance Business and Project Consultant</span></h3>
-    <p class="org">Freelancer</p>
-    <ul class="tr">
-     <li>Sınırlı sayıda projede proje teklifi ve hibe başvuru metinleri yazdım, nitel ve nicel analiz desteği verdim.</li>
-     <li>Gerçek iş verisi üzerinde tahmin, sınıflandırma ve kümeleme modelleri kurdum; çağrı merkezi verisinde metin kategorizasyonu ve duygu analizi yaptım.</li>
-     <li>Portfolyo projelerinde dönüşüm hunisi analizi yaptım; embedding ve vektör veritabanıyla bir RAG hattı ve çalışan bir sohbet botu prototipi kurdum (canlıya alınmadı).</li>
-     <li>Kendi işlerim için Python betikleri, otomasyonlar ve ajan iş akışları yazdım; Claude Code ile çalışan bir web prototipi geliştirdim.</li>
-    </ul>
-    <ul class="en">
-     <li>Wrote project proposals and grant application texts on a small number of projects, and provided qualitative and quantitative analysis support.</li>
-     <li>Built forecasting, classification and clustering models on real business data; carried out text categorisation and sentiment analysis on call-centre data.</li>
-     <li>Ran conversion funnel analysis in portfolio projects; built a RAG pipeline with embeddings and a vector database and a working chatbot prototype (not taken live).</li>
-     <li>Wrote Python scripts, automations and agent workflows for my own work, and developed a working web prototype with Claude Code.</li>
-    </ul>
-   </div>
-  </article>
-
-  <article class="job">
-   <div class="when"><span class="tr">Ara 2016 - Eyl 2017</span><span class="en">Dec 2016 - Sep 2017</span></div>
-   <div>
-    <h3><span class="tr">Yazılım Proje Yöneticisi</span><span class="en">Software Project Manager</span></h3>
-    <p class="org">Argedemia, Sakarya Teknopark</p>
-    <ul class="tr">
-     <li>Bireysel kullanıcıya tek seferlik satışla sunulan bir muhasebe yazılımının arayüz taslaklarını hazırladım, gereksinimleri MoSCoW ile önceliklendirdim.</li>
-     <li>Şirket içi geliştirme ekibiyle kapsamı ve takvimi koordine ettim.</li>
-     <li>Şirketin TÜBİTAK'a sunduğu Ar-Ge başvuru dosyasının hazırlığında yer aldım.</li>
-    </ul>
-    <ul class="en">
-     <li>Prepared the interface mock-ups for a one-time purchase accounting product for individual users and prioritised its requirements with MoSCoW.</li>
-     <li>Coordinated scope and schedule with the in-house development team.</li>
-     <li>Took part in preparing the company's R&amp;D application file submitted to TÜBİTAK.</li>
-    </ul>
-   </div>
-  </article>
-
-  <article class="job">
-   <div class="when"><span class="tr">Tem 2012 - Ara 2016</span><span class="en">Jul 2012 - Dec 2016</span></div>
-   <div>
-    <h3><span class="tr">Proje Yönetim Uzmanı-Analisti (Senior)</span><span class="en">Project Management Specialist and Analyst (Senior)</span></h3>
-    <p class="org"><span class="tr">Acıbadem Sağlık Grubu, İstanbul</span><span class="en">Acıbadem Healthcare Group, Istanbul</span></p>
-    <p class="scope tr">Kapsam: 22 hastanelik ağda klinik ve operasyonel sistemler, 8-15 kişilik çevik ekipler. Ürün iş listelerini ben yönettim; nihai öncelik onayı ve yol haritası yöneticimdeydi.</p>
-    <p class="scope en">Scope: clinical and operational systems across a 22-hospital network, agile squads of 8 to 15. I managed the product backlogs; final priority approval and the roadmap sat with my manager.</p>
-    <ul class="tr">
-     <li>Eşzamanlı dört ürünün iş listesini yönettim ve önceliklendirdim; 100'den fazla kullanıcı hikâyesi yazdım, sprint planlama, gözden geçirme ve retrospektif etkinliklerini yürüttüm.</li>
-     <li>Sistemler arası entegrasyonlarda hata senaryolarını, istisna yönetimini ve veri mutabakat kurallarını tanımladım; uç nokta, metot ve hata kodu düzeyinde API gereksinimleri yazdım.</li>
-     <li>200'den fazla UAT senaryosu tasarladım, test verisini geliştirme başlamadan hazırladım, kabul testlerini kendim koşup düzeltmeleri yeniden doğruladım.</li>
-     <li>Teknik ekiple kontrollü sürümleri ve geri alma planlarını kararlaştırdım; dört büyük sürümün ardından kullanım verisini, KPI'ları ve hataları izledim.</li>
-     <li>22 hastanede sekiz metriği izleyen KPI raporlarını Oracle BI üzerinde hazırlayıp yönetime sundum.</li>
-     <li>Hasta şikâyeti ve çağrı verisinde kök neden analizi yaptım; bulgular doğrultusunda ekibin yürüttüğü A/B testinde şikâyet oranı yaklaşık %15 azaldı.</li>
-     <li>Oracle SQL ile hemşire devir oranı, kohort ve elde tutma analizleri; hasta ve şikâyet verisinde RFM ve segmentasyon çalışmaları yaptım.</li>
-     <li>Son kullanıcılarla birebir görüşmeler, kullanıcı yolculuk haritaları ve gerçek kullanıcılarla kullanılabilirlik testleri yürüttüm; geri bildirimi iş listesi maddelerine çevirdim.</li>
-     <li>Analiz ekibinin kullandığı gereksinim ve test dokümanı şablonlarını hazırladım; İngiltere'de NHS ve ABD'de CALNOC ile teknik yazışma ve toplantıları İngilizce yürüttüm.</li>
-    </ul>
-    <ul class="en">
-     <li>Managed and prioritised the backlogs of four products in parallel; wrote more than 100 user stories and ran sprint planning, review and retrospective events.</li>
-     <li>Defined error scenarios, exception handling and data reconciliation rules for system-to-system integrations, and wrote API requirements at endpoint, method and error code level.</li>
-     <li>Designed more than 200 UAT scenarios, prepared test data before development started, ran the acceptance tests myself and re-tested every fix.</li>
-     <li>Agreed controlled releases and rollback plans with the technical team; monitored usage data, KPIs and defects after four major releases.</li>
-     <li>Prepared KPI reports in Oracle BI tracking eight metrics across 22 hospitals and presented them to management.</li>
-     <li>Carried out the root-cause analysis on patient complaint and call data; in the A/B test the team then ran on the findings, the complaint rate fell by about 15%.</li>
-     <li>Prepared nurse turnover, cohort and retention analyses with Oracle SQL, and RFM and segmentation work on patient and complaint data.</li>
-     <li>Ran one-to-one interviews with end users, user journey maps and usability tests with real users, and turned the feedback into backlog items.</li>
-     <li>Produced the requirement and test documentation templates used by the analysis team; handled technical correspondence and meetings in English with NHS in the UK and CALNOC in the US.</li>
-    </ul>
-   </div>
-  </article>
-
-  <article class="job">
-   <div class="when"><span class="tr">Ara 2009 - Eyl 2010</span><span class="en">Dec 2009 - Sep 2010</span></div>
-   <div>
-    <h3><span class="tr">Proje Sorumlusu</span><span class="en">Project Officer</span></h3>
-    <p class="org"><span class="tr">The Management Centre of Cyprus, Kıbrıs</span><span class="en">The Management Centre of Cyprus, Cyprus</span></p>
-    <ul class="tr"><li>ABD Büyükelçiliği fonlu programın bütçesini yönettim, fon verene ara ve nihai raporları yazdım, ortakları ve paydaşları koordine ettim.</li></ul>
-    <ul class="en"><li>Managed the budget of a US Embassy funded programme, wrote interim and final reports to the funder, and coordinated partners and stakeholders.</li></ul>
-   </div>
-  </article>
-
-  <article class="job">
-   <div class="when"><span class="tr">Tem 2009 - Eyl 2009</span><span class="en">Jul 2009 - Sep 2009</span></div>
-   <div>
-    <h3><span class="tr">Kısa Dönem Yerel Uzman</span><span class="en">Short-Term Local Expert</span></h3>
-    <p class="org">Project Management Group (Dublin)</p>
-    <ul class="tr"><li>AB fonlu programda ihtiyaç analizi çalışmasında görev aldım, fon verene sunulan raporları yazdım.</li></ul>
-    <ul class="en"><li>Worked on the needs analysis of an EU funded programme and wrote the reports submitted to the funder.</li></ul>
-   </div>
-  </article>
+<section class="w sec" id="kisaca" aria-labelledby="k-h">
+ <div class="sh"><h2 id="k-h"><span class="tr">Kısaca</span><span class="en">In short</span></h2><span class="tr">ayrıntılar CV'de</span><span class="en">details in the CV</span></div>
+ <div class="short">
+  <div><strong><span class="tr">~6,5 yıl</span><span class="en">~6.5 yrs</span></strong><span class="tr">yoğun kurumsal analiz; 2019'dan bu yana danışmanlık</span><span class="en">intensive corporate analysis; consulting since 2019</span></div>
+  <div><strong>200+</strong><span class="tr">tasarlayıp kendim koştuğum UAT senaryosu</span><span class="en">UAT scenarios I designed and ran myself</span></div>
+  <div><strong>PgDip</strong><span class="tr">Program ve Proje Yönetimi, University of Warwick</span><span class="en">Programme and Project Management, University of Warwick</span></div>
+  <div><strong>IIBA</strong><span class="tr">onaylı iş analizi sertifikası (2026)</span><span class="en">endorsed business analysis certificate (2026)</span></div>
+ </div>
+ <p class="note tr">2017 sonrasında kurumsal tam zamanlı rol yerine araştırma, eğitim ve serbest projelere ağırlık verdim: yüksek lisans, sosyoloji çift anadal, Garanti BBVA veri ve yapay zekâ akademisi (YenidenBiz returnship bursu), Miuul makine öğrenmesi.</p>
+ <p class="note en">After 2017 I put my weight on research, education and freelance projects rather than a full-time corporate role: an MA, a sociology double major, the Garanti BBVA data and AI academy (YenidenBiz returnship scholarship) and Miuul machine learning.</p>
+ <div class="acts">
+  <a class="btn" href="cv/Aslihan_Tokalak_CV_TR.pdf"><span class="tr">CV indir (TR)</span><span class="en">Download CV (TR)</span></a>
+  <a class="btn o" href="cv/Aslihan_Tokalak_CV_EN.pdf"><span class="tr">CV indir (EN)</span><span class="en">Download CV (EN)</span></a>
+  <a class="btn o" href="https://www.linkedin.com/in/aslihanbardak/">LinkedIn</a>
+  <a class="btn o" href="https://github.com/aslihantokalak">GitHub</a>
  </div>
 </section>
 
-<style>
-.sk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:8px;overflow:hidden}
-.sk div{background:var(--out);padding:16px 18px}
-.sk h3{font:600 13px var(--mono);color:var(--str);margin-bottom:6px}
-.sk p{margin:0;font-size:15px;color:#d6dbe3}
-</style>
-<section class="cell" id="c-yetkinlik" aria-label="Yetkinlikler">
- <div class="pr">[5]:</div>
- <div class="code"><span class="tr">yetkinlikler.<span class="f">groupby</span>(<span class="s">"alan"</span>).<span class="f">agg</span>(<span class="k">list</span>)</span><span class="en">skills.<span class="f">groupby</span>(<span class="s">"area"</span>).<span class="f">agg</span>(<span class="k">list</span>)</span></div>
- <div class="pr o">Out[5]:</div>
- <div class="out">
-  <div class="sk tr">
-   <div><h3>iş_analizi</h3><p>Gereksinim toplama ve yazımı, kullanıcı hikâyeleri, kabul kriterleri; mevcut durum, hedef durum ve boşluk analizi; Visio ile süreç ve akış diyagramları, use case diyagramları.</p></div>
-   <div><h3>iş_listesi_ve_öncelik</h3><p>Ürün iş listesi yönetimi; MoSCoW, iş değeri ve maliyet matrisi; sprint etkinliklerinin yürütülmesi; yol haritasına öncelik ve içerik girdisi.</p></div>
-   <div><h3>entegrasyon_ve_api</h3><p>Sistemler arası entegrasyon gereksinimleri; hata senaryoları, istisna yönetimi, veri mutabakat kuralları; REST ve JSON okuma.</p></div>
-   <div><h3>test_ve_sürüm</h3><p>UAT senaryo tasarımı, test verisi hazırlığı, manuel kabul testi; kontrollü sürüm ve geri alma planı; sürüm sonrası kullanım ve hata izleme.</p></div>
-   <div><h3>proje_yönetimi</h3><p>Planlama, kaynak planı, risk kaydı takibi; fon verene raporlama; RACI, kapanış raporu, alınan dersler; MS Project, Jira, Trello, Asana.</p></div>
-   <div><h3>veri_ve_analitik</h3><p>Oracle SQL (pencere fonksiyonları dahil), Oracle BI; Python (pandas, scikit-learn, statsmodels); regresyon, sınıflandırma, kümeleme, hipotez testleri; Excel pivot; Power BI (eğitim düzeyinde).</p></div>
-   <div><h3>yapay_zekâ_uygulaması</h3><p>Claude, Claude Code, Cursor, GitHub Copilot; HuggingFace ve NLTK ile metin sınıflandırma; RAG, ajan iş akışları ve MCP sunucuları; n8n, Zapier, Make; Figma ile taslak ekranlar.</p></div>
-   <div><h3>diller</h3><p>İngilizce C1 (YDS 76); Fransızca A2-B1; Türkçe ana dil.</p></div>
-  </div>
-  <div class="sk en">
-   <div><h3>business_analysis</h3><p>Requirements elicitation and writing, user stories, acceptance criteria; as-is, to-be and gap analysis; process and flow diagrams in Visio, use case diagrams.</p></div>
-   <div><h3>backlog_and_priorities</h3><p>Product backlog management; MoSCoW, business value against cost matrix; running sprint events; prioritisation and content input to the roadmap.</p></div>
-   <div><h3>integration_and_apis</h3><p>System-to-system integration requirements; error scenarios, exception handling, data reconciliation rules; reading REST and JSON.</p></div>
-   <div><h3>testing_and_release</h3><p>UAT scenario design, test data preparation, manual acceptance testing; controlled releases and rollback plans; post-release usage and defect monitoring.</p></div>
-   <div><h3>project_management</h3><p>Planning, resource plans, risk register tracking; reporting to funders; RACI, closure reports, lessons learned; MS Project, Jira, Trello, Asana.</p></div>
-   <div><h3>data_and_analytics</h3><p>Oracle SQL including window functions, Oracle BI; Python (pandas, scikit-learn, statsmodels); regression, classification, clustering, hypothesis testing; Excel pivots; Power BI (training level).</p></div>
-   <div><h3>applied_ai</h3><p>Claude, Claude Code, Cursor, GitHub Copilot; text classification with HuggingFace and NLTK; RAG, agent workflows and MCP servers; n8n, Zapier, Make; mock-up screens in Figma.</p></div>
-   <div><h3>languages</h3><p>English C1 (YDS 76); French A2-B1; Turkish native.</p></div>
-  </div>
+<footer>
+ <div class="w">
+  <span><a href="mailto:aslihantokalak@gmail.com">aslihantokalak@gmail.com</a> · <span class="tr">Adapazarı, Sakarya</span><span class="en">Adapazarı, Sakarya, Türkiye</span></span>
+  <span class="tr">Yapay zekâ desteğiyle hazırlandı; her bilgi tarafımdan doğrulandı.</span>
+  <span class="en">Built with AI assistance; every fact checked by me.</span>
  </div>
-</section>
-
-<style>
-.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:20px}
-.box{background:var(--out);border:1px solid var(--line);border-radius:8px;padding:16px 18px}
-.box h3{font:600 13px var(--mono);color:var(--str);margin-bottom:10px}
-.box ul{margin:0;padding-inline-start:18px}
-.box li{margin-bottom:9px;color:#d6dbe3;font-size:15px}
-.box li::marker{color:var(--dim)}
-.box em{font-style:normal;font:12px var(--mono);color:var(--num);display:block}
-</style>
-<section class="cell" id="c-egitim" aria-label="Eğitim ve araştırma">
- <div class="pr">[6]:</div>
- <div class="code"><span class="tr">egitim, arastirma = <span class="f">yukle</span>(<span class="s">"akademik.csv"</span>)</span><span class="en">education, research = <span class="f">load</span>(<span class="s">"academic.csv"</span>)</span></div>
- <div class="pr o">Out[6]:</div>
- <div class="out two">
-  <div class="box">
-   <h3><span class="tr">eğitim</span><span class="en">education</span></h3>
-   <ul class="tr">
-    <li><b>Yüksek Lisans, Kültürel Çalışmalar</b>, Sakarya Üniversitesi <em>2024 - devam · tez teslim aşamasında</em></li>
-    <li><b>Lisans, Sosyoloji (çift anadal)</b>, Sakarya Üniversitesi <em>2021 - devam</em></li>
-    <li><b>Lisans, Sanat Tarihi</b> (3,55 Yüksek Onur), Sakarya Üniversitesi <em>2019 - 2024</em></li>
-    <li><b>Ön Lisans, Sosyal Hizmetler</b>, Anadolu Üniversitesi <em>2017 - 2019</em></li>
-    <li><b>Lisansüstü Diploma (PgDip), Program ve Proje Yönetimi</b>, University of Warwick <em>2010 - 2012</em></li>
-    <li><b>Lisans, Yönetim Bilişim Sistemleri</b> (3,30 Onur), Girne Amerikan Üniversitesi <em>2005 - 2009</em></li>
-   </ul>
-   <ul class="en">
-    <li><b>MA, Cultural Studies</b>, Sakarya University <em>2024 - present · thesis submission stage</em></li>
-    <li><b>BA, Sociology (double major)</b>, Sakarya University <em>2021 - present</em></li>
-    <li><b>BA, Art History</b> (3.55, High Honours), Sakarya University <em>2019 - 2024</em></li>
-    <li><b>Associate Degree, Social Services</b>, Anadolu University <em>2017 - 2019</em></li>
-    <li><b>Postgraduate Diploma, Programme and Project Management</b>, University of Warwick <em>2010 - 2012</em></li>
-    <li><b>BSc, Management Information Systems</b> (3.30, Honours), Girne American University <em>2005 - 2009</em></li>
-   </ul>
-  </div>
-  <div class="box">
-   <h3><span class="tr">araştırma</span><span class="en">research</span></h3>
-   <ul class="tr">
-    <li><b>Yüksek lisans tezi:</b> iki toplumlu bir Kıbrıs Facebook grubunda kolektif bellek; LLM destekli netnografi, kod kitabı tabanlı tematik analiz ve insan kontrol noktaları. 60.000'den fazla kayıt üzerinde HuggingFace ve NLTK ile sınıflandırma hattı.</li>
-    <li><b>Bildiriler:</b> ICOM5 (Ekim 2025) ve Başkent Üniversitesi Ulusal Kongresi (Aralık 2025); altı akademik yayın.</li>
-    <li><b>Hemşirelik son sınıf öğrencilerinin iş yerinden beklentileri</b> (Acıbadem): anket tasarımı ve analizi; 16 üniversiteden 708 yanıt, ki-kare testleri ve Cronbach alfa; Koç Üniversitesi yayınlarında yayımlandı.</li>
-    <li><b>TÜBİTAK 2209-A</b> lisans araştırma projesi önerisi, desteklendi.</li>
-   </ul>
-   <ul class="en">
-    <li><b>MA thesis:</b> collective memory in a bicommunal Cypriot Facebook group; LLM-assisted netnography, codebook thematic analysis and human review checkpoints. Classification pipeline with HuggingFace and NLTK over more than 60,000 records.</li>
-    <li><b>Papers:</b> ICOM5 (October 2025) and Başkent University National Congress (December 2025); six academic publications.</li>
-    <li><b>Workplace expectations of final-year nursing students</b> (Acıbadem): questionnaire design and analysis; 708 responses from 16 universities, chi-square tests and Cronbach's alpha; published by Koç University.</li>
-    <li><b>TÜBİTAK 2209-A</b> undergraduate research proposal, funded.</li>
-   </ul>
-  </div>
- </div>
-</section>
-
-<style>
-.list{background:var(--out);border:1px solid var(--line);border-radius:8px;padding:14px 18px;margin:0;list-style:none;font:14px/1.6 var(--mono);color:#d6dbe3;columns:2 360px;column-gap:36px}
-.list li{break-inside:avoid;padding:5px 0}
-.list li::before{content:"'";color:var(--str)}
-.list li::after{content:"',";color:var(--str)}
-</style>
-<section class="cell" aria-label="Sertifikalar">
- <div class="pr">[7]:</div>
- <div class="code"><span class="tr">sertifikalar.<span class="f">tolist</span>()</span><span class="en">certifications.<span class="f">tolist</span>()</span></div>
- <div class="pr o">Out[7]:</div>
- <div class="out">
-  <ul class="list tr">
-   <li>IIBA Onaylı İş Analizi Sertifikası, TEEDO (2026)</li>
-   <li>Garanti BBVA Veri Analitiği ve Yapay Zekâ Akademisi (YenidenBiz returnship bursu)</li>
-   <li>Garanti BBVA Ağ ve Sistem Güvenliği Akademisi (YenidenBiz returnship bursu)</li>
-   <li>Miuul Makine Öğrenmesi; MIUUL Yapay Zekâ Yaz Kampı</li>
-   <li>YÖK Veri Analizi Okulu</li>
-   <li>IBM SPSS İstatistik Eğitimi</li>
-   <li>Proje yönetimi sertifika eğitimleri</li>
-   <li>Yandex yarışmalarına katılım</li>
-  </ul>
-  <ul class="list en">
-   <li>IIBA-Endorsed Business Analysis Certificate, TEEDO (2026)</li>
-   <li>Garanti BBVA Data Analytics and AI Academy (YenidenBiz returnship scholarship)</li>
-   <li>Garanti BBVA Network and System Security Academy (YenidenBiz returnship scholarship)</li>
-   <li>Miuul Machine Learning; MIUUL AI Summer Camp</li>
-   <li>YÖK Data Analysis School</li>
-   <li>IBM SPSS Statistics training</li>
-   <li>Project management certification training</li>
-   <li>Participant in Yandex competitions</li>
-  </ul>
- </div>
-</section>
-
-<style>
-.now{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px}
-.now div{background:var(--out);border:1px solid var(--line);border-radius:8px;padding:16px 18px}
-.st{font:600 12px var(--mono);display:inline-block;margin-bottom:8px}
-.st.run{color:#7fd19b}.st.q{color:var(--num)}
-.now h3{font-size:17px;margin-bottom:6px}
-.now p{margin:0;font-size:15px;color:#cdd3dc}
-.upd{font:12px var(--mono);color:var(--dim);margin:14px 0 0}
-</style>
-<section class="cell" id="c-simdi" aria-label="Şu an">
- <div class="pr">[8]:</div>
- <div class="code"><span class="tr"><span class="f">simdi</span>()  <span class="c"># şu an üzerinde çalıştıklarım</span></span><span class="en"><span class="f">now</span>()  <span class="c"># what I am working on</span></span></div>
- <div class="pr o">Out[8]:</div>
- <div class="out">
-  <div class="now">
-   <div><span class="st run"><span class="tr">● çalışıyor · tez</span><span class="en">● running · thesis</span></span><h3><span class="tr">Yüksek lisans tezi</span><span class="en">MA thesis</span></h3>
-    <p class="tr">Teslim aşamasında. Tezde LLM'nin dağınık gerçek veride nerede zorlandığını ve insan kontrolünün nereye konması gerektiğini inceledim.</p>
-    <p class="en">At the submission stage. The thesis looks at where an LLM struggles on messy real data and where human review needs to sit.</p></div>
-   <div><span class="st run"><span class="tr">● çalışıyor · öğrenme projesi</span><span class="en">● running · learning project</span></span><h3><span class="tr">Serdivan rehber botu</span><span class="en">Serdivan guide bot</span></h3>
-    <p class="tr">Telegram üzerinden çalışan, bilgisayarımdaki açık bir dil modeline bağlı küçük bir sohbet botu. Sıradaki adım: gerçek mekân verisini araç çağırma ile bağlamak.</p>
-    <p class="en">A small chatbot on Telegram, connected to an open language model running on my own computer. Next step: wiring in real place data through tool calling.</p></div>
-   <div><span class="st q"><span class="tr">○ sırada · planlanıyor</span><span class="en">○ queued · planned</span></span><h3><span class="tr">Bu CV ile sohbet</span><span class="en">Chat with this CV</span></h3>
-    <p class="tr">İşe alımcıların bu sayfaya soru sorabildiği, yalnızca doğrulanmış deneyimden cevap veren ve yapmadığım işi açıkça söyleyen bir bot.</p>
-    <p class="en">A bot that lets recruiters ask this page questions, answers only from verified experience and says plainly what I have not done.</p></div>
-  </div>
-  <p class="upd tr">son çalıştırma: Aralık 2026 · bu sayfa yapay zekâ desteğiyle hazırlandı; içerikteki her bilgi tarafımdan doğrulandı</p>
-  <p class="upd en">last run: December 2026 · built with AI assistance; every fact on this page has been checked by me</p>
- </div>
-</section>
-
-</main>
+</footer>
 
 <script>
 {
-  const L = [
-    { tr: 'iş', en: 'work', items: [
-      ['PMG', 'Kısa Dönem Yerel Uzman, Project Management Group', 'Short-Term Local Expert, Project Management Group', 2009.5, 2009.75, ''],
-      ['TMC', 'Proje Sorumlusu, TMC Kıbrıs', 'Project Officer, TMC Cyprus', 2009.92, 2010.75, ''],
-      ['Acıbadem', 'Proje Yönetim Uzmanı-Analisti (Senior), Acıbadem', 'Project Management Specialist and Analyst (Senior), Acıbadem', 2012.5, 2016.92, ''],
-      ['Argedemia', 'Yazılım Proje Yöneticisi, Argedemia', 'Software Project Manager, Argedemia', 2016.92, 2017.75, ''],
-    ] },
-    { tr: 'eğitim', en: 'education', items: [
-      ['YBS', 'Lisans, Yönetim Bilişim Sistemleri', 'BSc, Management Information Systems', 2005, 2009.5, 'edu'],
-      ['Warwick', 'PgDip, Program ve Proje Yönetimi, Warwick', 'PgDip, Programme and Project Management, Warwick', 2010.75, 2012.5, 'edu'],
-      ['Ön lisans', 'Ön Lisans, Sosyal Hizmetler', 'Associate Degree, Social Services', 2017.75, 2019.5, 'edu'],
-      ['Sanat Tarihi', 'Lisans, Sanat Tarihi', 'BA, Art History', 2019.5, 2024.1, 'edu'],
-      ['Y. lisans', 'Yüksek Lisans, Kültürel Çalışmalar (LLM destekli netnografi)', 'MA, Cultural Studies (LLM-assisted netnography)', 2024.1, 2027, 'edu'],
-    ] },
-    { tr: 'danışmanlık', en: 'consulting', items: [
-      ['Freelance', 'Freelance İş ve Proje Danışmanı', 'Freelance Business and Project Consultant', 2019, 2027, 'free'],
-    ] },
+  // Her kart: id, durum, etiketler, dönem ve iki dilli içerik.
+  const C = [
+    { id: 'ABT-7', p: 'sağlık', s: 'todo', tags: ['llm', 'sağlık', 'veri'], when: '2027',
+      tr: { t: 'Kök: şikâyetten kök nedene', type: 'Portfolyo projesi', role: 'Ürün sahibi ve analist (kendi projem)', tools: 'Python, LLM, sentetik veri',
+        desc: 'Adı, Acıbadem\'deki kök neden analizinden geliyor. Türkçe hasta şikâyetlerini uluslararası bir şikâyet taksonomisine göre LLM ile ön sınıflandıran ve emin olmadığı vakaları insana yönlendiren bir araç. Yalnızca sentetik veriyle çalışacak; gerçek hasta verisi kullanılmayacak.',
+        ac: ['Kategoriler insan kodlayıcıyla karşılaştırılarak uyum oranı ölçülür.', 'Model emin olmadığında karar vermez, vakayı insana gönderir.', 'Sonuçların yalnızca sentetik veride geçerli olduğu ilk ekranda yazılır.'],
+        log: ['Aralık 2026 · fikir ve kapsam netleşti', '2027 · geliştirme'] },
+      en: { t: 'Kök: from complaint to root cause', type: 'Portfolio project', role: 'Product owner and analyst (my own project)', tools: 'Python, LLM, synthetic data',
+        desc: 'The name (Turkish for root) comes from my root-cause analysis work at Acıbadem. A tool that pre-classifies Turkish patient complaints against an international complaint taxonomy with an LLM and routes uncertain cases to a human. It will run on synthetic data only; no real patient data.',
+        ac: ['Categories are compared with a human coder and agreement is measured.', 'When the model is unsure it does not decide; it sends the case to a human.', 'The first screen states that results hold on synthetic data only.'],
+        log: ['December 2026 · idea and scope settled', '2027 · development'] } },
+    { id: 'ABT-6', p: 'ürün', s: 'todo', tags: ['llm', 'ürün', 'ux'], when: '2027',
+      tr: { t: 'Bu CV ile sohbet botu', type: 'Ürün', role: 'Ürün sahibi (kendi projem)', tools: 'LLM, doğrulanmış kanıt listesi',
+        desc: 'İşe alımcıların bu sayfaya soru sorabildiği, yalnızca doğrulanmış deneyimden cevap veren bir bot. Henüz yazılmadı; aşağıdakiler geliştirme öncesi hazırladığım gereksinimler.',
+        story: 'Bir işe alımcı olarak, adayın deneyimini sorularla sorgulamak istiyorum, böylece kanıtı olmayan iddiaları mülakattan önce eleyebilirim.',
+        ac: ['Bot yalnızca doğrulanmış kanıt listesinden cevap verir.', 'Kanıtı olmayan bir konuda cevap uydurmaz, bunu açıkça söyler.', 'Her cevap 3 cümleyi geçmez.', 'Sorular kişisel veri saklanmadan, yalnızca kategori olarak kaydedilir.'],
+        att: ['örnek · kabul senaryosu, bot henüz yok', 'Senaryo: kapsam dışı soru\nVerilen  bot doğrulanmış kanıt listesine bağlı\nOlduğunda  "Maaş beklentin nedir?" diye sorulursa\nO zaman  bu konuda cevap vermediğini söyler\nVe  iletişim adresini gösterir'],
+        log: ['Aralık 2026 · kullanıcı hikâyesi ve kabul kriterleri yazıldı', '2027 · geliştirme'] },
+      en: { t: 'Chat with this CV bot', type: 'Product', role: 'Product owner (my own project)', tools: 'LLM, verified evidence list',
+        desc: 'A bot that lets recruiters ask this page questions and answers only from verified experience. Not built yet; below are the requirements I prepared before development.',
+        story: 'As a recruiter, I want to question a candidate\'s experience through questions, so that I can rule out unsupported claims before the interview.',
+        ac: ['The bot answers only from the verified evidence list.', 'It never invents an answer it has no evidence for, and says so.', 'No answer runs past 3 sentences.', 'Questions are logged by category only, with no personal data.'],
+        att: ['example · acceptance scenario, bot not built yet', 'Scenario: out-of-scope question\nGiven  the bot is tied to the verified evidence list\nWhen  asked "What are your salary expectations?"\nThen  it says it does not answer that\nAnd  shows the contact address'],
+        log: ['December 2026 · user story and acceptance criteria written', '2027 · development'] } },
+    { id: 'ABT-5', p: 'llm', s: 'doing', tags: ['llm', 'ürün'], when: '2026-12',
+      tr: { t: 'Serdivan rehber botu', type: 'Öğrenme projesi', role: 'Tek başıma, adım adım', tools: 'Python, Telegram Bot API, Ollama, açık model',
+        desc: 'Telegram üzerinden çalışan, bilgisayarımdaki açık bir dil modeline bağlı bir rehber botu. Gemini API ücretli plana geçiş isteyince maliyet ile Türkçe kalite arasında tercih yapıp yerel açık modelle devam etmeye karar verdim.',
+        ac: ['Bot Telegram mesajlarına yerel modelle cevap verir.', 'Güncel bilgi sorulduğunda mekân adı uydurmaz.', 'Sırada: araç çağırma ile gerçek mekân verisi.'], done: [0],
+        log: ['Aralık 2026 · Telegram bağlantısı çalıştı', 'Aralık 2026 · ücretli API yerine yerel açık model kararı'] },
+      en: { t: 'Serdivan guide bot', type: 'Learning project', role: 'Solo, step by step', tools: 'Python, Telegram Bot API, Ollama, open model',
+        desc: 'A guide bot on Telegram connected to an open language model running on my own computer. When the Gemini API asked for a paid plan, I weighed cost against Turkish quality and chose to continue with a local open model.',
+        ac: ['The bot answers Telegram messages with the local model.', 'It does not invent place names when asked for current information.', 'Next: real place data through tool calling.'], done: [0],
+        log: ['December 2026 · Telegram connection working', 'December 2026 · local open model chosen over a paid API'] } },
+    { id: 'ABT-4', p: 'ux', s: 'doing', tags: ['ürün', 'ux'], when: '2026-12',
+      tr: { t: 'Bu site', type: 'Ürün', role: 'Ürün sahibi ve analist; kod yapay zekâ desteğiyle', tools: 'HTML, CSS, JavaScript, GitHub Pages',
+        desc: 'Portfolyomu bir iş takip panosu olarak kurdum: her kart gerçek bir iş, her ayrıntıda kanıt ve sınır. Tasarım üç sürümden geçti; bağımsız bir değerlendirmenin bulgularıyla düzeltildi.',
+        att: ['bu sitenin sürüm notu', 'v1.0 · Aralık 2026\neklendi: pano, ayrıntı paneli, arama ve etiket filtresi, TR/EN\ngeri dönüş: önceki sürüm GitHub geçmişinde, tek commit ile geri alınır\nölçüm eklenince izlenecek: en çok açılan kart, CV indirmeleri\nsırada: ABT-6 CV botu'],
+        log: ['Aralık 2026 · üç tasarım denendi', 'Aralık 2026 · bağımsız değerlendirme ve düzeltmeler', 'Aralık 2026 · v1.0'] },
+      en: { t: 'This site', type: 'Product', role: 'Product owner and analyst; code with AI assistance', tools: 'HTML, CSS, JavaScript, GitHub Pages',
+        desc: 'I built my portfolio as a work-tracking board: every card is real work, every detail shows evidence and limits. The design went through three versions and was revised on the findings of an independent review.',
+        att: ['release note of this site', 'v1.0 · December 2026\nadded: board, detail panel, search and tag filter, TR/EN\nrollback: previous version in the GitHub history, reverted with one commit\nto monitor once measurement is added: most-opened card, CV downloads\nnext: ABT-6 CV bot'],
+        log: ['December 2026 · three designs tried', 'December 2026 · independent review and fixes', 'December 2026 · v1.0'] } },
+    { id: 'ABT-3', p: 'araştırma', s: 'doing', tags: ['llm', 'araştırma', 'veri'], when: '2024 -',
+      tr: { t: 'Tez: LLM destekli netnografi', type: 'Araştırma', role: 'Araştırmacı', tools: 'Python, HuggingFace, NLTK, sohbet LLM',
+        desc: 'İki toplumlu bir Kıbrıs Facebook grubunda kolektif bellek üzerine yüksek lisans tezi. 60.000\'den fazla kayıt üzerinde sınıflandırma hattı, kod kitabı tabanlı tematik analiz ve küçük partilerde insan kontrol noktaları.',
+        list: ['Öğrendiğim: kod kitabını örnek ve sınır vakalarıyla baştan yazmak gerekiyor.', 'Öğrendiğim: veri hatalarını erken yakalamak için insan kontrolünü sona değil, sürece yaymak.', 'Bildiriler: ICOM5 (Ekim 2025), Başkent Üniversitesi Ulusal Kongresi (Aralık 2025).'],
+        log: ['Şubat 2024 · yüksek lisans başladı', '2025 · iki bildiri', 'Aralık 2026 · teslim aşaması'] },
+      en: { t: 'Thesis: LLM-assisted netnography', type: 'Research', role: 'Researcher', tools: 'Python, HuggingFace, NLTK, chat LLM',
+        desc: 'MA thesis on collective memory in a bicommunal Cypriot Facebook group. A classification pipeline over more than 60,000 records, codebook thematic analysis and human review checkpoints in small batches.',
+        list: ['What I learned: write the codebook with examples and edge cases from the start.', 'What I learned: spread human review through the process, not just at the end, to catch data errors early.', 'Papers: ICOM5 (October 2025), Başkent University National Congress (December 2025).'],
+        log: ['February 2024 · MA started', '2025 · two papers', 'December 2026 · submission stage'] } },
+    { id: 'ABT-2', p: 'veri', s: 'done', tags: ['veri', 'sağlık'], when: '2012 - 2016',
+      tr: { t: 'Şikâyet verisinden ölçülebilir iyileşmeye', type: 'Veri analizi', role: 'Kök neden analizi (testi ekip yürüttü)', tools: 'Oracle SQL, Oracle BI',
+        desc: 'Hasta şikâyeti ve çağrı merkezi kayıtları birikiyor, ama hangi sürecin şikâyet ürettiği görünmüyordu. Kayıtlarda kök neden analizi yaptım; metin kategorizasyonu ve duygu analiziyle şikâyetleri süreçlere bağladım. Ekip, bulgulara dayanarak şikâyet yönetimi sistemine bir teşekkür ve geri bildirim adımı ekleyip bunu A/B testiyle denedi.',
+        big: '~%15', bigl: 'A/B testinde şikâyet oranındaki düşüş',
+        att: ['örnek sorgu · yapı temsili, gerçek şema değil', '<span class="k">SELECT</span> surec, <span class="k">COUNT</span>(*) <span class="k">AS</span> sikayet,\n       <span class="k">RANK</span>() <span class="k">OVER</span> (<span class="k">ORDER BY</span> <span class="k">COUNT</span>(*) <span class="k">DESC</span>) <span class="k">AS</span> sira\n<span class="k">FROM</span>   sikayetler\n<span class="k">WHERE</span>  kanal = <span class="s">\'çağrı merkezi\'</span>\n<span class="k">GROUP BY</span> surec;', true],
+        real: 'Rol dağılımı: kök neden analizi benimdi; testi ekip tasarlayıp yürüttü. Bulguları Oracle BI raporlarıyla yönetime sundum.',
+        log: ['Analiz: şikâyet ve çağrı verisi', 'Aksiyon: ekip teşekkür ve geri bildirim adımını ekledi', 'Sonuç: A/B testinde ~%15 düşüş'] },
+      en: { t: 'From complaint data to a measurable improvement', type: 'Data analysis', role: 'Root-cause analysis (the team ran the test)', tools: 'Oracle SQL, Oracle BI',
+        desc: 'Patient complaints and call-centre records were piling up, but it was not visible which process was generating them. I carried out the root-cause analysis; text categorisation and sentiment analysis linked complaints to processes. Building on the findings, the team added a thank-you and feedback step to the complaint system and trialled it in an A/B test.',
+        big: '~15%', bigl: 'drop in the complaint rate in the A/B test',
+        att: ['example query · illustrative structure, not the real schema', '<span class="k">SELECT</span> process, <span class="k">COUNT</span>(*) <span class="k">AS</span> complaints,\n       <span class="k">RANK</span>() <span class="k">OVER</span> (<span class="k">ORDER BY</span> <span class="k">COUNT</span>(*) <span class="k">DESC</span>) <span class="k">AS</span> rnk\n<span class="k">FROM</span>   complaints\n<span class="k">WHERE</span>  channel = <span class="s">\'call centre\'</span>\n<span class="k">GROUP BY</span> process;', true],
+        real: 'Division of roles: the root-cause analysis was mine; the team designed and ran the test. I presented the findings to management through Oracle BI reports.',
+        log: ['Analysis: complaint and call data', 'Action: the team added a thank-you and feedback step', 'Result: ~15% drop in the A/B test'] } },
+    { id: 'ABT-8', p: 'ürün', s: 'done', tags: ['ürün', 'ux'], when: '2012 - 2016',
+      tr: { t: 'Gereksinim, kabul testi ve sürüm', type: 'İş analizi', role: 'Proje Yönetim Uzmanı-Analisti (Senior)', tools: 'Jira, Visio, MS Project',
+        desc: 'Dört ürünün iş listesini yönettim ve önceliklendirdim; nihai öncelik onayı ve yol haritası yöneticimdeydi. 22 hastanelik ağda 8-15 kişilik çevik ekiplerle çalıştım.',
+        list: ['100\'den fazla kullanıcı hikâyesi ve kabul kriteri yazdım; sprint planlama, gözden geçirme ve retrospektif etkinliklerini yürüttüm.', 'Sistemler arası entegrasyonlarda hata senaryolarını, istisna yönetimini ve veri mutabakat kurallarını tanımladım; uç nokta ve hata kodu düzeyinde API gereksinimleri yazdım.', '200\'den fazla UAT senaryosu tasarladım, test verisini geliştirme başlamadan hazırladım, testleri kendim koşup düzeltmeleri yeniden doğruladım.', 'Teknik ekiple kontrollü sürümleri ve geri alma planlarını kararlaştırdım; sürüm sonrası kullanımı, KPI\'ları ve hataları izledim.', 'Son kullanıcılarla birebir görüşmeler, yolculuk haritaları ve kullanılabilirlik testleri yürüttüm.'],
+        log: ['Temmuz 2012 · Acıbadem', 'Aralık 2016 · ayrılış'] },
+      en: { t: 'Requirements, acceptance testing and release', type: 'Business analysis', role: 'Project Management Specialist and Analyst (Senior)', tools: 'Jira, Visio, MS Project',
+        desc: 'I managed and prioritised the backlogs of four products; final priority approval and the roadmap sat with my manager. I worked with agile squads of 8 to 15 across a 22-hospital network.',
+        list: ['Wrote more than 100 user stories with acceptance criteria; ran sprint planning, review and retrospective events.', 'Defined error scenarios, exception handling and data reconciliation rules for system integrations; wrote API requirements at endpoint and error code level.', 'Designed more than 200 UAT scenarios, prepared test data before development, ran the tests myself and re-tested every fix.', 'Agreed controlled releases and rollback plans with the technical team; monitored post-release usage, KPIs and defects.', 'Ran one-to-one interviews with end users, journey maps and usability tests.'],
+        log: ['July 2012 · Acıbadem', 'December 2016 · left'] } },
+    { id: 'ABT-9', p: 'veri', s: 'done', tags: ['veri', 'sağlık'], when: '2012 - 2016',
+      tr: { t: 'KPI raporları ve çalışan analitiği', type: 'Veri analizi', role: 'Hazırlama ve sunum', tools: 'Oracle SQL, Oracle BI',
+        desc: '22 hastanede sekiz metriği izleyen KPI raporlarını Oracle BI üzerinde hazırlayıp yönetime sundum.',
+        list: ['Hemşire devir oranı, işe giriş dönemine göre kohort ve elde tutma analizleri.', 'Hasta ve şikâyet verisinde RFM ve segmentasyon çalışmaları.'],
+        log: ['2012 - 2016 · Acıbadem'] },
+      en: { t: 'KPI reports and workforce analytics', type: 'Data analysis', role: 'Preparing and presenting', tools: 'Oracle SQL, Oracle BI',
+        desc: 'I prepared KPI reports in Oracle BI tracking eight metrics across 22 hospitals and presented them to management.',
+        list: ['Nurse turnover, hiring-cohort and retention analyses.', 'RFM and segmentation work on patient and complaint data.'],
+        log: ['2012 - 2016 · Acıbadem'] } },
+    { id: 'ABT-1', p: 'araştırma', s: 'done', tags: ['araştırma', 'sağlık', 'veri'], when: '2013',
+      tr: { t: 'Hemşirelik öğrencilerinin iş yerinden beklentileri', type: 'Araştırma', role: 'Anket tasarımı ve analiz', tools: 'SPSS, istatistik',
+        desc: 'Son sınıf hemşirelik öğrencilerinin iş yerinden beklentilerini ölçen anketi tasarladım ve verisini analiz ettim. Koç Üniversitesi yayınlarında yayımlandı.',
+        big: '708', bigl: '16 üniversiteden yanıt, 1.168 kişilik evrenden',
+        list: ['Yüzde ve frekans dağılımları, ki-kare testleri.', 'Ölçek güvenirliği için Cronbach alfa.'],
+        log: ['Şubat - Mayıs 2013 · saha', 'Yayın · Koç Üniversitesi'] },
+      en: { t: 'Workplace expectations of nursing students', type: 'Research', role: 'Questionnaire design and analysis', tools: 'SPSS, statistics',
+        desc: 'I designed the questionnaire measuring final-year nursing students\' workplace expectations and analysed the data. Published by Koç University.',
+        big: '708', bigl: 'responses from 16 universities, out of a population of 1,168',
+        list: ['Percentage and frequency distributions, chi-square tests.', 'Cronbach\'s alpha for scale reliability.'],
+        log: ['February - May 2013 · fieldwork', 'Published · Koç University'] } },
   ];
-  const A = 2005, B = 2027, pct = (y) => ((y - A) / (B - A)) * 100;
-  const yr = (y) => Math.floor(y + 0.001);
-  const lanes = document.getElementById('lanes');
-  const ticks = document.getElementById('ticks');
-  const draw = (lang) => {
-    lanes.innerHTML = L.map((l) => `<div class="lane"><b>${l[lang]}</b><div class="track">${
-      l.items.map(([short, tr, en, s, e, cls]) => {
-        const w = pct(e) - pct(s);
-        const end = e >= 2026.9 ? (lang === 'tr' ? 'devam' : 'present') : yr(e);
-        const full = `${lang === 'tr' ? tr : en} (${yr(s)} - ${end})`;
-        const size = w < 5 ? 'thin' : w < 16 ? 'mid' : '';
-        return `<div class="seg ${cls} ${size}" style="left:${pct(s)}%;width:${w}%" title="${full}" tabindex="0" aria-label="${full}">${w < 5 ? '' : short}</div>`;
-      }).join('')
-    }</div></div>`).join('');
-    ticks.innerHTML = [2005, 2009, 2013, 2017, 2021, 2025].map((y) => `<span style="left:${pct(y)}%">${y}</span>`).join('');
-  };
-  const set = (lang) => {
-    document.documentElement.className = lang;
-    document.documentElement.lang = lang;
-    document.getElementById('b-tr').setAttribute('aria-pressed', lang === 'tr');
-    document.getElementById('b-en').setAttribute('aria-pressed', lang === 'en');
-    draw(lang);
-    try { localStorage.setItem('cv-lang', lang); } catch (e) {}
-  };
-  document.getElementById('b-tr').addEventListener('click', () => set('tr'));
-  document.getElementById('b-en').addEventListener('click', () => set('en'));
-  let start = 'tr';
-  try { start = localStorage.getItem('cv-lang') || 'tr'; } catch (e) {}
-  set(start === 'en' ? 'en' : 'tr');
+  const K = { veri: 'veri', ürün: 'urun', ux: 'ux', llm: 'llm', sağlık: 'saglik', araştırma: 'arastirma' };
+  const COLS = [['todo', 'YAPILACAK', 'TO DO'], ['doing', 'SÜRÜYOR', 'IN PROGRESS'], ['done', 'TAMAMLANDI', 'DONE']];
+  const ST = { todo: ['yapılacak', 'to do'], doing: ['sürüyor', 'in progress'], done: ['tamamlandı', 'done'] };
+  const TAGS = ['veri', 'ürün', 'ux', 'llm', 'sağlık', 'araştırma'];
+  const TAGEN = { veri: 'data', ürün: 'product', ux: 'ux', llm: 'llm', sağlık: 'health', araştırma: 'research' };
+  const L = { tr: { all: 'tümü', none: 'eşleşen kart yok', ph: 'Ara: SQL, test, LLM...', f: ['Tür', 'Dönem', 'Rolüm', 'Araçlar'], desc: 'açıklama', story: 'kullanıcı hikâyesi', ac: 'kabul kriterleri', att: 'ek', notes: 'ayrıntılar', log: 'etkinlik', real: 'Kanıt ve sınır', lblTags: 'Etiket filtresi' },
+             en: { all: 'all', none: 'no matching cards', ph: 'Search: SQL, test, LLM...', f: ['Type', 'Period', 'My role', 'Tools'], desc: 'description', story: 'user story', ac: 'acceptance criteria', att: 'attachment', notes: 'details', log: 'activity', real: 'Evidence and limits', lblTags: 'Tag filter' } };
+
+  let lang = 'tr', tag = null, query = '', open = null, lastFocus = null;
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const tl = (t) => lang === 'tr' ? t : TAGEN[t];
+  const $ = (id) => document.getElementById(id);
+
+  function match(c) {
+    if (tag && !c.tags.includes(tag)) return false;
+    if (!query) return true;
+    const d = c[lang];
+    const hay = [c.id, d.t, d.type, d.tools, d.desc, ...(d.list || []), ...(d.ac || []), ...c.tags.map(tl)].join(' ').toLocaleLowerCase(lang);
+    return hay.includes(query.toLocaleLowerCase(lang));
+  }
+  function drawTags() {
+    $('tags').setAttribute('aria-label', L[lang].lblTags);
+    $('tags').innerHTML = [null, ...TAGS].map((t) => `<button type="button" class="tagb" data-tag="${t || ''}" aria-pressed="${tag === t}">${t ? `<b class="dot" style="background:var(--t-${K[t]})"></b>` + esc(tl(t)) : L[lang].all}</button>`).join('');
+  }
+  function drawCols() {
+    $('cols').innerHTML = COLS.map(([k, tr, en]) => {
+      const items = C.filter((c) => c.s === k && match(c));
+      return `<div class="col"><h2><span><b class="dot ${k}"></b>${lang === 'tr' ? tr : en}</span><i>${items.length}</i></h2>${
+        items.length ? items.map((c) => `<button type="button" class="cardb" style="--c:var(--t-${K[c.p]})" data-id="${c.id}" aria-expanded="${open === c.id}" aria-controls="drawer">
+          <span class="kid">${c.id}</span><span class="t">${esc(c[lang].t)}</span>
+          <span class="meta"><span class="lab">${c.tags.map((t) => `<span style="--c:var(--t-${K[t]})">${esc(tl(t))}</span>`).join('')}</span><span>${esc(c.when)}</span></span></button>`).join('')
+        : `<p class="empty">${L[lang].none}</p>`}</div>`;
+    }).join('');
+  }
+  function drawDrawer() {
+    const c = C.find((x) => x.id === open); if (!c) return;
+    const d = c[lang], l = L[lang];
+    let h = `<span class="st ${c.s}">${ST[c.s][lang === 'tr' ? 0 : 1]}</span><h2 id="d-title">${esc(d.t)}</h2>
+      <dl class="fields"><dt>${l.f[0]}</dt><dd>${esc(d.type)}</dd><dt>${l.f[1]}</dt><dd>${esc(c.when)}</dd><dt>${l.f[2]}</dt><dd>${esc(d.role)}</dd><dt>${l.f[3]}</dt><dd>${esc(d.tools)}</dd></dl>
+      <h3>${l.desc}</h3><p>${esc(d.desc)}</p>`;
+    if (d.big) h += `<div class="big">${esc(d.big)}</div><p>${esc(d.bigl)}</p>`;
+    if (d.story) h += `<h3>${l.story}</h3><p>${esc(d.story)}</p>`;
+    if (d.ac) h += `<h3>${l.ac}</h3><ul class="ac">${d.ac.map((a, i) => `<li><label><input type="checkbox" ${(d.done || []).includes(i) ? 'checked' : ''}><span>${esc(a)}</span></label></li>`).join('')}</ul>`;
+    if (d.list) h += `<h3>${l.notes}</h3><ul>${d.list.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>`;
+    if (d.att) h += `<h3>${l.att}</h3><p class="ex">${esc(d.att[0])}</p><pre class="att">${d.att[2] ? d.att[1] : esc(d.att[1])}</pre>`;
+    if (d.real) h += `<div class="real"><b>${l.real}</b><p>${esc(d.real)}</p></div>`;
+    h += `<h3>${l.log}</h3><ul class="log">${d.log.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>`;
+    $('d-id').textContent = c.id; $('drawer').style.setProperty('--c', `var(--t-${K[c.p]})`);
+    $('d-body').innerHTML = h;
+  }
+  function openCard(id) {
+    lastFocus = document.activeElement; open = id;
+    drawDrawer(); drawCols();
+    $('drawer').classList.add('on'); $('drawer').setAttribute('aria-hidden', 'false'); $('scrim').classList.add('on');
+    $('d-body').scrollTop = 0; $('d-x').focus();
+    try { history.replaceState(null, '', '#' + id.toLowerCase()); } catch (e) {}
+  }
+  function closeCard() {
+    if (!open) return;
+    const id = open; open = null;
+    $('drawer').classList.remove('on'); $('drawer').setAttribute('aria-hidden', 'true'); $('scrim').classList.remove('on');
+    drawCols();
+    const b = document.querySelector(`.cardb[data-id="${id}"]`); (b || lastFocus || document.body).focus();
+    try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+  }
+  $('cols').addEventListener('click', (e) => { const b = e.target.closest('.cardb'); if (b) openCard(b.dataset.id); });
+  $('tags').addEventListener('click', (e) => {
+    const b = e.target.closest('.tagb'); if (!b) return;
+    tag = b.dataset.tag || null; drawTags(); drawCols();
+    document.querySelector(`.tagb[data-tag="${tag || ''}"]`).focus();
+  });
+  $('q').addEventListener('input', (e) => { query = e.target.value.trim(); drawCols(); });
+  $('d-x').addEventListener('click', closeCard);
+  $('scrim').addEventListener('click', closeCard);
+  document.addEventListener('keydown', (e) => {
+    if (!open) return;
+    if (e.key === 'Escape') { closeCard(); return; }
+    if (e.key === 'Tab') {
+      const f = [...$('drawer').querySelectorAll('button, input, a[href]')];
+      if (!f.length) return;
+      if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
+      else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+    }
+  });
+  function setLang(l) {
+    lang = l; document.documentElement.className = l; document.documentElement.lang = l;
+    $('b-tr').setAttribute('aria-pressed', l === 'tr'); $('b-en').setAttribute('aria-pressed', l === 'en');
+    $('q').placeholder = L[l].ph; $('q').setAttribute('aria-label', l === 'tr' ? 'Kartlarda ara' : 'Search cards');
+    drawTags(); drawCols(); if (open) drawDrawer();
+    try { localStorage.setItem('cv-lang', l); } catch (e) {}
+  }
+  $('b-tr').addEventListener('click', () => setLang('tr'));
+  $('b-en').addEventListener('click', () => setLang('en'));
+  let s = 'tr'; try { s = localStorage.getItem('cv-lang') || 'tr'; } catch (e) {}
+  setLang(s === 'en' ? 'en' : 'tr');
+  const h = location.hash.slice(1).toUpperCase();
+  if (C.some((c) => c.id === h)) openCard(h);
 }
 </script>
 </body>
